@@ -6,7 +6,7 @@
 *{box-sizing:border-box;margin:0;padding:0}body{font-family:'Hind Siliguri','Poppins','Noto Sans Bengali',sans-serif;min-height:100vh;overflow-x:hidden;background:linear-gradient(160deg,#0f0529,#3a0a3a 30%,#1a0b3d 60%,#4a1030);color:#2b2140;display:flex;align-items:center;justify-content:center;padding:18px}
 .stars{position:fixed;inset:0;pointer-events:none;z-index:0}.star{position:absolute;background:#fff;border-radius:50%;animation:tw 2.5s infinite alternate}.heart{position:absolute;animation:float 7s infinite ease-in-out;opacity:.7}
 @keyframes tw{from{opacity:.2;transform:scale(.7)}to{opacity:1;transform:scale(1.2)}}@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-28px)}}
-.card{position:relative;z-index:2;width:100%;max-width:540px;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-radius:32px;padding:30px 26px 28px;box-shadow:0 25px 70px rgba(0,0,0,.45);text-align:center;overflow:hidden}
+.card{position:relative;z-index:2;width:100%;max-width:540px;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-radius:32px;padding:30px 26px 80px;box-shadow:0 25px 70px rgba(0,0,0,.45);text-align:center;overflow:hidden}
 .card:before{content:"";position:absolute;inset:0 0 auto;height:7px;background:linear-gradient(90deg,#ff6b9d,#ffb86b,#ffd166,#c084fc,#ff6b9d)}
 .screen{display:none;animation:fade .5s ease}.screen.active{display:block}@keyframes fade{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
 h1{font-size:27px;line-height:1.35}h2{font-size:23px;line-height:1.4}.sub{color:#7a6a8a;font-weight:500;margin:10px 0 18px;line-height:1.6;font-size:16px}
@@ -29,15 +29,14 @@ h1{font-size:27px;line-height:1.35}h2{font-size:23px;line-height:1.4}.sub{color:
 canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:50}
 .bear{font-size:64px}.confetti{position:fixed;top:-20px;z-index:60;pointer-events:none;animation:fall linear forwards}@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
 #noBtn{transition:all .25s ease;position:relative}
-@media(max-width:480px){.card{padding:24px 18px}h1{font-size:23px}.tbox b{font-size:20px}}
+@media(max-width:480px){.card{padding:24px 18px 80px}h1{font-size:23px}.tbox b{font-size:20px}}
 
 .music-btn{position:fixed;top:14px;right:14px;z-index:120;width:54px;height:54px;border-radius:50%;border:0;background:linear-gradient(135deg,#ff5f9e,#ff8fb8);color:#fff;font-size:24px;cursor:pointer;box-shadow:0 10px 24px rgba(255,95,158,.5);animation:bounce 2s infinite}
 .music-btn.playing{animation:none;box-shadow:0 0 0 4px rgba(255,255,255,.4),0 10px 24px rgba(255,95,158,.6)}
-.lyrics{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;z-index:120;background:rgba(255,255,255,.92);padding:8px 16px;border-radius:999px;font-size:14px;font-weight:600;color:#a855f7;box-shadow:0 8px 20px rgba(0,0,0,.2);display:none;max-width:92%;text-align:center}
+.lyrics{position:static;transform:none;margin:20px auto 0;background:#fdf2f8;border:1.5px solid #fbcfe8;padding:10px 16px;border-radius:999px;font-size:14px;font-weight:600;color:#a855f7;box-shadow:none;display:none;width:100%;text-align:center;line-height:1.6;min-height:42px}
 .lyrics.show{display:block}
 </style></head><body>
 <button class="music-btn" id="musicBtn" title="গান চালাও / বন্ধ করো" onclick="toggleSong()">🎵</button>
-<div class="lyrics" id="lyrics">🎵 তুমি আমার, আমি তোমার — এই গল্পটা শুধু আমাদের 🎵</div>
 <div class="stars" id="stars"></div><canvas id="fx"></canvas>
 
 <div class="card screen active" id="s1">
@@ -46,7 +45,7 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:50}
 <div class="dots" id="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
 <div class="keypad" id="keypad"></div>
 <div class="row"><button class="btn ghost" onclick="clearPin()">মুছে ফেলো</button><button class="btn pink" onclick="unlock()">আনলক করো 🔓</button></div>
-<p class="small">ইঙ্গিত: আমাদের সেই বিশেষ দিনটা ✨</p></div>
+<p class="small">ইঙ্গিত: আমাদের সেই বিশেষ দিনটা ✨</p><div class="lyrics">🎵 তুমি আমার, আমি তোমার — এই গল্পটা শুধু আমাদের 🎵</div></div>
 
 <div class="card screen" id="s2"><div class="emoji-big">⏳❤</div><h1>তোমার সাথে ২০২৭-এর অপেক্ষায়, স্বর্ণা... ⏳❤</h1>
 <p class="sub">চোখ বন্ধ করে একটা সুন্দর উইশ করো, নতুন বছর শুরু হয়ে গেছে! ✨</p>
@@ -54,14 +53,14 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:50}
 <div class="ring-wrap"><svg width="150" height="150"><circle cx="75" cy="75" r="66" stroke="#fde68a" stroke-width="10" fill="none" opacity=".35"/><circle id="ring" cx="75" cy="75" r="66" stroke="#ff5f9e" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="414" stroke-dashoffset="0"/></svg><div class="ring-num" id="ringNum">--</div></div>
 <div class="timer"><div class="tbox"><b id="d">০</b><span>দিন</span></div><div class="tbox"><b id="h">০০</b><span>ঘণ্টা</span></div><div class="tbox"><b id="m">০০</b><span>মিনিট</span></div><div class="tbox"><b id="sec">০০</b><span>সেকেন্ড</span></div></div>
 <div id="countMsg" class="wish"></div>
-<button class="btn pink" onclick="finishCountdown()">সারপ্রাইজ দেখো ✨</button></div>
+<button class="btn pink" onclick="finishCountdown()">সারপ্রাইজ দেখো ✨</button><div class="lyrics">🎵 তুমি আমার, আমি তোমার — এই গল্পটা শুধু আমাদের 🎵</div></div>
 
 <div class="card screen" id="s3"><div class="emoji-big bounce">🧸🤗🐱</div><h1>স্বর্ণা, ২০২৭ শুরু করার জন্য তোমার রাদ স্পেশাল কিছু বানিয়েছে, দেখতে চাও? 🎀💖</h1>
-<div class="row"><button class="btn green" style="min-width:150px" onclick="go(4)">হ্যাঁ, অবশ্যই! 💚</button><button class="btn red" style="min-width:110px" onclick="showNo()">না ❌</button></div></div>
+<div class="row"><button class="btn green" style="min-width:150px" onclick="go(4)">হ্যাঁ, অবশ্যই! 💚</button><button class="btn red" style="min-width:110px" onclick="showNo()">না ❌</button></div><div class="lyrics">🎵 তুমি আমার, আমি তোমার — এই গল্পটা শুধু আমাদের 🎵</div></div>
 
 <div class="card screen" id="s4"><div id="bye" style="font-size:32px;font-weight:800">Bye bye 2026 👋</div>
 <div id="hello" style="display:none"><div class="emoji-big">🥂💖🍾🎉</div><h1 style="color:#d4a017">Happy New Year 2027 ✨</h1><h2 style="color:#ff5f9e">আমার ভালোবাসা স্বর্ণা</h2><p class="sub">একটা নতুন বছর, একটা নতুন অধ্যায় — একসাথে, সবসময়।</p></div>
-<button class="btn pink" id="s4btn" style="display:none" onclick="go(5)">এখানে ক্লিক করো 💖</button></div>
+<button class="btn pink" id="s4btn" style="display:none" onclick="go(5)">এখানে ক্লিক করো 💖</button><div class="lyrics">🎵 তুমি আমার, আমি তোমার — এই গল্পটা শুধু আমাদের 🎵</div></div>
 
 <div class="card screen" id="s5"><div class="emoji-big">💌</div><h1>স্বর্ণা ও রাদের জন্য আমার প্রার্থনা 💖</h1>
 <div class="letter">❤ Happy New Year 2027, আমার প্রিয় স্বর্ণা! ❤
@@ -70,26 +69,26 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:50}
 আল্লাহ আমাদের ভালোবাসায় বরকত দিন, সবসময় স্বর্ণা আর রাদকে একসাথে রাখুন, সব দুঃখ-কষ্ট থেকে আগলে রাখুন এবং এই নতুন বছরটা সুস্থতা, শান্তি আর অফুরন্ত হাসিতে ভরিয়ে দিন। আমিন। 🤲💖
 নতুন বছর, সেই একই আমরা—শুধু ভালোবাসাটা আরও গভীর। Happy New Year 2027, আমার জান স্বর্ণা! 🥂✨
 — ইতি, তোমার রাদ ❤</div>
-<button class="btn pink" style="margin-top:16px" onclick="go(6)">সামনে এগিয়ে যাও →</button></div>
+<button class="btn pink" style="margin-top:16px" onclick="go(6)">সামনে এগিয়ে যাও →</button><div class="lyrics">🎵 তুমি আমার, আমি তোমার — এই গল্পটা শুধু আমাদের 🎵</div></div>
 
 <div class="card screen" id="s6"><div class="emoji-big">🩷</div><h1>২০২৭-এর জন্য স্বর্ণাকে দেওয়া রাদের ৪টি প্রতিজ্ঞা 🩷</h1><p class="sub">প্রতিটি কার্ডে ট্যাপ করে খোলো</p>
 <div class="grid" id="promises"></div>
 <p class="small" id="openCount">০ / ৪টি খোলা হয়েছে — কার্ডে ট্যাপ করো ✨</p>
-<button class="btn pink" id="s6btn" style="display:none;margin-top:14px" onclick="go(7)">এখানে ক্লিক করো 💖</button></div>
+<button class="btn pink" id="s6btn" style="display:none;margin-top:14px" onclick="go(7)">এখানে ক্লিক করো 💖</button><div class="lyrics">🎵 তুমি আমার, আমি তোমার — এই গল্পটা শুধু আমাদের 🎵</div></div>
 
 <div class="card screen" id="s7a"><div class="hug">🤗</div><div style="font-size:52px;margin:-10px 0 6px">🧸💖🐻</div>
 <h1>২০২৭-এর প্রথম ভালোবাসার আলিঙ্গন শুধু তোমার জন্য, স্বর্ণা! 🤗❤</h1><p class="sub">স্ক্রিনের ভেতর দিয়ে সবচেয়ে শক্ত করে, সবচেয়ে উষ্ণ একটা জড়িয়ে ধরা পাঠালাম!</p>
-<button class="btn pink" onclick="go('7b')">এখানে ক্লিক করো 🤗</button></div>
+<button class="btn pink" onclick="go('7b')">এখানে ক্লিক করো 🤗</button><div class="lyrics">🎵 তুমি আমার, আমি তোমার — এই গল্পটা শুধু আমাদের 🎵</div></div>
 
 <div class="card screen" id="s7b"><div class="emoji-big">🏮</div><h1>চলো আকাশে ৩টি ইচ্ছা উড়িয়ে দিই 🏮</h1>
 <div class="lantern-area" id="sky"><div class="lantern" id="lanternIcon" style="left:46%">🏮</div><div style="position:absolute;bottom:6px;width:100%;color:#fff;font-size:12px">✨ রাতের আকাশ ✨</div></div>
 <div class="wish" id="wishText">প্রথম ইচ্ছা পাঠাতে ফানুস ওড়াও...</div>
 <button class="btn pink" id="lanternBtn" onclick="releaseLantern()">ফানুস ওড়াও 🏮</button>
-<button class="btn pink" id="lastBtn" style="display:none;margin-top:12px" onclick="go(8)">শেষ একটি কথা →</button></div>
+<button class="btn pink" id="lastBtn" style="display:none;margin-top:12px" onclick="go(8)">শেষ একটি কথা →</button><div class="lyrics">🎵 তুমি আমার, আমি তোমার — এই গল্পটা শুধু আমাদের 🎵</div></div>
 
 <div class="card screen" id="s8"><div class="emoji-big">💍💖</div><h1>স্বর্ণা, ২০২৭ এবং সারাজীবনের জন্য কি শুধু রাদের হয়ে থাকবে? 💍💖</h1>
 <p class="sub" id="tease">ভেবেচিন্তে উত্তর দিও... 😜</p>
-<div class="row" style="position:relative;min-height:70px"><button class="btn green" id="yesBtn" onclick="yesFinal()">হ্যাঁ! সারাজীবন 💚</button><button class="btn red" id="noBtn" onmouseover="dodge()" onclick="dodge()">না ❌</button></div></div>
+<div class="row" style="position:relative;min-height:70px"><button class="btn green" id="yesBtn" onclick="yesFinal()">হ্যাঁ! সারাজীবন 💚</button><button class="btn red" id="noBtn" onmouseover="dodge()" onclick="dodge()">না ❌</button></div><div class="lyrics">🎵 তুমি আমার, আমি তোমার — এই গল্পটা শুধু আমাদের 🎵</div></div>
 
 <div class="overlay" id="overlay"><div class="pop" id="popContent"></div></div>
 
@@ -135,9 +134,9 @@ let audioCtx=null, songOn=false, songTimer=null, lyricTimer=null, lyricIdx=0;
 const songLyrics=["🎵 তুমি আমার, আমি তোমার — এই গল্পটা শুধু আমাদের 🎵","🎵 ৪ঠা অক্টোবর থেকে শুরু, চলবে সারাজীবন 🎵","🎵 তোমার হাসিতেই আমার সকাল, তোমার মায়াতেই রাত 🎵","🎵 স্বর্ণা, তুমি আমার সবচেয়ে সুন্দর উপহার 🎵","🎵 Happy New Year 2027, আমার জান স্বর্ণা 🎵"];
 const melody=[523.25,587.33,659.25,783.99,659.25,587.33,523.25,0, 523.25,659.25,783.99,880,783.99,659.25,587.33,0, 440,523.25,659.25,783.99,659.25,523.25,440,0, 523.25,587.33,659.25,783.99,1046.5,783.99,659.25,587.33];
 function playNote(freq,dur){ if(!audioCtx||freq===0) return; const o=audioCtx.createOscillator(), g=audioCtx.createGain(); o.type='sine'; o.frequency.value=freq; g.gain.setValueAtTime(0.0001,audioCtx.currentTime); g.gain.exponentialRampToValueAtTime(0.18,audioCtx.currentTime+0.02); g.gain.exponentialRampToValueAtTime(0.0001,audioCtx.currentTime+dur); o.connect(g); g.connect(audioCtx.destination); o.start(); o.stop(audioCtx.currentTime+dur+0.05); }
-function startSong(){ audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)(); audioCtx.resume(); songOn=true; document.getElementById('musicBtn').textContent='⏸️'; document.getElementById('musicBtn').classList.add('playing'); document.getElementById('lyrics').classList.add('show'); let i=0; const step=()=>{ if(!songOn) return; playNote(melody[i%melody.length],0.55); i++; songTimer=setTimeout(step,520); }; step(); lyricTimer=setInterval(()=>{ lyricIdx=(lyricIdx+1)%songLyrics.length; document.getElementById('lyrics').textContent=songLyrics[lyricIdx]; },4000); }
-function stopSong(){ songOn=false; clearTimeout(songTimer); clearInterval(lyricTimer); document.getElementById('musicBtn').textContent='🎵'; document.getElementById('musicBtn').classList.remove('playing'); document.getElementById('lyrics').classList.remove('show'); }
+function startSong(){ audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)(); audioCtx.resume(); songOn=true; document.getElementById('musicBtn').textContent='⏸️'; document.getElementById('musicBtn').classList.add('playing'); document.querySelectorAll('.lyrics').forEach(el=>el.classList.add('show')); let i=0; const step=()=>{ if(!songOn) return; playNote(melody[i%melody.length],0.55); i++; songTimer=setTimeout(step,520); }; step(); lyricTimer=setInterval(()=>{ lyricIdx=(lyricIdx+1)%songLyrics.length; document.querySelectorAll('.lyrics').forEach(el=>el.textContent=songLyrics[lyricIdx]); },4000); }
+function stopSong(){ songOn=false; clearTimeout(songTimer); clearInterval(lyricTimer); document.getElementById('musicBtn').textContent='🎵'; document.getElementById('musicBtn').classList.remove('playing'); document.querySelectorAll('.lyrics').forEach(el=>el.classList.remove('show')); }
 function toggleSong(){ songOn?stopSong():startSong(); }
 // Auto-suggest song on unlock: show a cute hint once
-const _unlockOrig = unlock; unlock = function(){ _unlockOrig(); if(!songOn){ setTimeout(()=>{ showPopup(`<div class="bear">🎵💖</div><h2>একটা গানসহ দেখবে, স্বর্ণা?</h2><p class="sub">উপরে 🎵 বাটনে চাপ দিলেই আমাদের গানটা বাজবে, আর নিচে লিরিক্সও ভাসবে!</p><button class="btn pink" onclick="closePopup();startSong()">গান চালাও 🎵</button><br><br><button class="btn ghost" onclick="closePopup()">পরে শুনবো</button>`); },900); } };
+const _unlockOrig = unlock; unlock = function(){ _unlockOrig(); if(!songOn){ setTimeout(()=>{ showPopup(`<div class="bear">🎵💖</div><h2>একটা গানসহ দেখবে, স্বর্ণা?</h2><p class="sub">উপরে 🎵 বাটনে চাপ দিলেই আমাদের গানটা বাজবে, আর কার্ডের নিচে লিরিক্সও দেখা যাবে!</p><button class="btn pink" onclick="closePopup();startSong()">গান চালাও 🎵</button><br><br><button class="btn ghost" onclick="closePopup()">পরে শুনবো</button>`); },900); } };
 </script></body></html>
